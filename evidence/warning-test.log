@@ -1,0 +1,7 @@
+Controlled test: firewall status unavailable; CPU 21%, memory 11%, disk 81%.
+[WARNING] firewall is inactive or cannot be checked
+[WARNING] CPU threshold exceeded
+[WARNING] memory threshold exceeded
+[WARNING] disk threshold exceeded
+PID:2553 CPU:21.0% MEM:11.0% DISK_USED:81%
+monitor_exit: 0
