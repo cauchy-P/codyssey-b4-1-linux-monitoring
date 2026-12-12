@@ -1,0 +1,5 @@
+[WARNING] CPU threshold exceeded
+PID:2553 CPU:22.5% MEM:2.0% DISK_USED:36%
+/var/log/agent-app/monitor.log 64
+/var/log/agent-app/monitor.log.1 10485760
+Rotation input was artificially expanded to exercise the size threshold.

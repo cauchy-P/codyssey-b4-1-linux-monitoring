@@ -1,0 +1,11 @@
+monitor.log 64
+monitor.log.1 10485760
+monitor.log.2 10485760
+monitor.log.3 10485760
+monitor.log.4 10485760
+monitor.log.5 10485760
+monitor.log.6 10485760
+monitor.log.7 10485760
+monitor.log.8 10485760
+monitor.log.9 10485760
+Rotation inputs were artificially expanded for testing.
