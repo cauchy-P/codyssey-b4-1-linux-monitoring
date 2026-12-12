@@ -1,0 +1,4 @@
+admin_key_login: PASS
+root_key_login: DENIED
+port 20022
+permitrootlogin no
