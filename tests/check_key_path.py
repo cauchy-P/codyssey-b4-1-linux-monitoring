@@ -3,7 +3,7 @@
 from pathlib import Path
 import sys
 
-log = (Path(__file__).parent / "evidence/key-path-probe.log").read_text()
+log = (Path(__file__).resolve().parents[1] / "evidence/key-path-probe.log").read_text()
 sections = log.split("--- key path: ")[1:]
 file_cases = [part for part in sections if "/t_secret.key attempt" in part]
 dir_cases = [part for part in sections if "/api_keys attempt" in part]
