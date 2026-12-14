@@ -3,14 +3,14 @@
 번호는 원본 평가 기준의 항목과 체크 순서다. 설명 능력은 학습자 확인 전 미확인이다.
 
 ## A — 구현·결과 검증
-- [ ] 1-1 SSH 포트·root 접속: 설정·포트는 `security-verify.log`, 동일 키의 관리자 허용·root 거부 루프백 SSH 시험은 `ssh-login-test.log` 확인.
-- [ ] 1-2 방화벽: `system-state.log`의 인바운드 정책과 두 포트 확인.
-- [ ] 1-3 계정·그룹: `security-verify.log`의 id와 권한 출력 확인.
-- [ ] 1-4 부팅: `system-state.log`의 다섯 단계와 `Agent READY` 확인. 평가 문구 철자 불일치 기록.
-- [ ] 1-5 모니터 정상과 프로세스·포트 오류: `security-verify.log` 확인.
-- [ ] 1-6 로그 형식과 누적: `system-state.log` 확인.
+- [ ] 1-1 SSH 포트·root 접속: 설정·포트는 `logs/security-verify.log`, 동일 키의 관리자 허용·root 거부 루프백 SSH 시험은 `logs/ssh-login-test.log` 확인.
+- [ ] 1-2 방화벽: `logs/system-state.log`의 인바운드 정책과 두 포트 확인.
+- [ ] 1-3 계정·그룹: `logs/security-verify.log`의 id와 권한 출력 확인.
+- [ ] 1-4 부팅: `logs/system-state.log`의 다섯 단계와 `Agent READY` 확인. 평가 문구 철자 불일치 기록.
+- [ ] 1-5 모니터 정상과 프로세스·포트 오류: `logs/security-verify.log` 확인.
+- [ ] 1-6 로그 형식과 누적: `logs/system-state.log` 확인.
 - [ ] 1-7 cron 매분 실행: 등록과 연속 분의 출력 확인.
-- [ ] 1-8 10MB·10개 관리: `rotation-test.log`, `rotation-limit.log`의 인위적 크기 시험 확인.
+- [ ] 1-8 10MB·10개 관리: `logs/rotation-test.log`, `logs/rotation-limit.log`의 인위적 크기 시험 확인.
 
 ## B — 개념·원리 이해
 - [ ] 3-1 SSH 포트 변경은 자동 탐색의 잡음을 줄일 수 있고 root 원격 금지는 직접 관리자 인증 시도를 줄인다. 포트 변경만으로 인증을 대체하지 않는다.
