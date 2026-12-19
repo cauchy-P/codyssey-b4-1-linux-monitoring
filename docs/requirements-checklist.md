@@ -33,11 +33,11 @@
 | §4.3 환경 | AGENT_HOME 지정 | [실행 설정](../setup.sh), [부팅](../logs/system-state.log) | 통과 |
 | §4.3 환경 | AGENT_PORT=15034 | [실행 설정](../setup.sh), [부팅](../logs/system-state.log) | 통과 |
 | §4.3 환경 | AGENT_UPLOAD_DIR 지정 | [실행 설정](../setup.sh), [부팅](../logs/system-state.log) | 통과 |
-| §4.3 환경 | AGENT_KEY_PATH를 t_secret.key 파일로 지정 | [두 경로 반복 실행](../logs/key-path-probe.log): 명세 파일 경로 실패, 앱은 디렉토리 요구 | 실패 |
-| §4.3 키 | t_secret.key 생성 및 지정 내용 | [설정 코드](../setup.sh)는 생성하나 실제 파일 내용 검증 출력은 별도 보존하지 않음 | 미확인 |
+| §4.3 환경 | AGENT_KEY_PATH를 t_secret.key 파일로 지정 | [경로별 2회 시험](../logs/key-path-probe.log)에서 파일 경로는 부팅 2단계에서 거부됐다. 제공 앱이 디렉터리를 요구하고 3단계에서 secret.key를 검사하므로 [실행 중인 앱](../logs/vm-verification.log)도 api_keys 디렉터리를 유지한다. | 실패 |
+| §4.3 키 | t_secret.key 생성 및 지정 내용 | [VM 파일 대조](../logs/vm-verification.log)에서 끝 개행을 포함한 명세 한 줄과 SHA-256 일치, secret.key와도 동일 | 통과 |
 | §4.3 실행 | 일반 계정으로 앱 실행 | [부팅 출력](../logs/system-state.log)의 agent-admin | 통과 |
 | §4.3 실행 | 5단계 OK 및 Agent READY | [부팅 출력](../logs/system-state.log): 디렉토리 경로를 사용한 실행 | 통과 |
-| §4.3 실행 | 0.0.0.0:15034 리슨 | [포트 검사](../logs/security-verify.log)의 성공; 리슨 주소 원문 별도 보존 여부 미확인 | 미확인 |
+| §4.3 실행 | 0.0.0.0:15034 리슨 | [VM ss 및 실행 파일](../logs/vm-verification.log)에서 제공 앱이 0.0.0.0:15034에 LISTEN | 통과 |
 | §4.4 위치 | AGENT_HOME/bin/monitor.sh | [설치 코드](../setup.sh), [검증](../logs/security-verify.log) | 통과 |
 | §4.4 권한 | 소유자 agent-dev | [owner_mode 검증](../logs/security-verify.log) | 통과 |
 | §4.4 권한 | 그룹 agent-core | [owner_mode 검증](../logs/security-verify.log) | 통과 |
@@ -46,7 +46,7 @@
 | §4.4 헬스 | 앱 프로세스 없으면 exit 1 | [통제 실패 시험](../logs/security-verify.log) | 통과 |
 | §4.4 헬스 | 15034 리슨 없으면 exit 1 | [통제 실패 시험](../logs/security-verify.log) | 통과 |
 | §4.4 경고 | 방화벽 활성 여부 확인 | [모니터](../monitor.sh), [경고 시험](../logs/warning-test.log) | 통과 |
-| §4.4 경고 | 비활성 시 경고하고 종료하지 않음 | [통제 시험](../logs/warning-test.log): 확인 불가 상태 주입, exit 0; 실제 비활성 상태 별도 시험은 없음 | 미확인 |
+| §4.4 경고 | 비활성 시 경고하고 종료하지 않음 | [VM 격리 네트워크 시험](../logs/vm-verification.log)에서 실제 UFW inactive, 방화벽 경고 후 로그 추가 및 exit 0. 포트 검사용 임시 리스너 사용, VM 기본 방화벽 유지 | 통과 |
 | §4.4 자원 | CPU % 수집 | [실제 출력](../logs/security-verify.log) | 통과 |
 | §4.4 자원 | 메모리 % 수집 | [실제 출력](../logs/security-verify.log) | 통과 |
 | §4.4 자원 | 루트 디스크 사용률 수집 | [실제 출력](../logs/security-verify.log) | 통과 |
@@ -58,9 +58,9 @@
 | §4.4 회전 | 최대 10MB·10개 파일 유지 | [인위적 크기 시험](../logs/rotation-limit.log) | 통과 |
 | §4.5 cron | agent-admin crontab 매분 실행 | [등록](../logs/system-state.log) | 통과 |
 | §4.5 cron | 1~2분 내 자동 로그 증가 | [연속 분 로그](../logs/system-state.log) | 통과 |
-| §6 환경 | Ubuntu 22.04 또는 동등 Linux | [수행 내역](work-report.md): VM 명시; OS 버전 명령 출력 별도 보존 없음 | 미확인 |
+| §6 환경 | Ubuntu 22.04 또는 동등 Linux | [VM OS 출력](../logs/vm-verification.log) Ubuntu 22.04.5 LTS, Linux aarch64 | 통과 |
 | §7 도구 | 자동화 스크립트 Bash 사용 | [monitor.sh](../monitor.sh)와 `bash -n` 완료점검 | 통과 |
-| §7 도구 | 필요한 경우에만 sudo | [코드](../monitor.sh), [설정](../setup.sh): 방화벽 조회에 한정된 sudo; 필요성의 독립 검증 없음 | 미확인 |
+| §7 도구 | 필요한 경우에만 sudo | [agent-admin 비교 시험](../logs/vm-verification.log)에서 UFW 직접 조회는 root 필요로 exit 1, sudo -n 조회는 exit 0. [모니터](../monitor.sh)는 해당 조회에만 sudo 사용, [설정](../setup.sh)의 sudo -u는 앱 실행 계정을 낮추는 용도 | 통과 |
 | §7 앱 | 제공 앱을 실행 대상으로 사용 | [제공 앱 부팅](../logs/system-state.log) | 통과 |
 
-§3 학습 목표의 설명 가능 여부는 [동료 평가 자료](peer-review-study-guide.md)로 준비했으며 학습자가 실제 설명하기 전까지 미확인이다. 최종 과제는 키 경로 실패와 미확인 항목 때문에 완료가 아니다.
+§3 학습 목표의 설명 가능 여부는 [동료 평가 자료](peer-review-study-guide.md)로 준비했으며 학습자가 실제 설명하기 전까지 미확인이다. 기술 요구 중 §4.3 키 경로는 명세와 제공 앱의 요구가 달라 실패로 유지한다.

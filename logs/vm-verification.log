@@ -1,0 +1,32 @@
+Sat Dec 19 07:00:27 UTC 2026
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+Linux aarch64
+/home/agent-admin/agent-app/bin/monitor.sh: OK
+=== key (exact bytes including final newline) ===
+/home/agent-admin/agent-app/api_keys/t_secret.key agent-admin:agent-core 660
+PASS t_secret.key equals specified line and secret.key
+=== VM listener ===
+LISTEN 0      1      0.0.0.0:15034 0.0.0.0:* users:(("agent-app-linux",pid=2553,fd=4))
+/home/agent-admin/agent-app/agent-app-linux-arm64
+AGENT_KEY_PATH=/home/agent-admin/agent-app/api_keys
+=== UFW as agent-admin ===
+uid=1000(agent-admin) gid=1003(agent-admin) groups=1003(agent-admin),1001(agent-common),1002(agent-core)
+without sudo exit=1
+Status: active
+
+To                         Action      From
+--                         ------      ----
+20022/tcp                  ALLOW       Anywhere
+15034/tcp                  ALLOW       Anywhere
+20022/tcp (v6)             ALLOW       Anywhere (v6)
+15034/tcp (v6)             ALLOW       Anywhere (v6)
+sudo -n ufw status exit=0
+=== isolated network namespace, temporary TCP listener, real VM process and UFW ===
+Status: inactive
+[WARNING] firewall is inactive or cannot be checked
+[WARNING] CPU threshold exceeded
+[WARNING] memory threshold exceeded
+PID:2553 CPU:23.0% MEM:12.2% DISK_USED:45%
+monitor exit=0
+PASS monitor.log appended after warning
+PASS VM UFW active and rules unchanged
